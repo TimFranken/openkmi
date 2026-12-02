@@ -14,11 +14,11 @@ class TestAws(TestCase):
 
     def test_get_stations(self):
 
-        self.assertEqual(self.kmi.get_stations().shape[0], 2)
+        self.assertEqual(self.kmi.get_stations().shape[0], 30)
 
     def test_get_params(self):
 
-        self.assertEqual(len(self.kmi.get_parameters()), 8)
+        self.assertEqual(len(self.kmi.get_parameters()), 19)
 
     def test_get_hourly_data(self):
 
