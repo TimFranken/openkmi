@@ -1,4 +1,4 @@
-from src.openkmi.point_obs import Synop
+from openkmi.point_obs import Synop
 from unittest import TestCase
 import owslib
 

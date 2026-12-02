@@ -1,4 +1,4 @@
-from src.openkmi.point_obs import AWS
+from openkmi.point_obs import AWS
 from unittest import TestCase
 import owslib
 
