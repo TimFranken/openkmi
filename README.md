@@ -61,7 +61,7 @@ This data is generated automatically from ALARO every six hours.
 **They aren't corrected or interpreted by the forecasters of the RMI.**
 A correct interpretation of this data requires some expertise.
 
-We refer to the [metadata](https://opendata.meteo.be/geonetwork/srv/eng/catalog.search;jsessionid=1A4FC7644B7C0B8D17287BA7A9A21278#/metadata/RMI_DATASET_ALARO)
+We refer to the [metadata](https://opendata.meteo.be/geonetwork/srv/eng/catalog.search#/metadata/RMI_DATASET_ALARO)
 for more information.
 
 ## Installation
