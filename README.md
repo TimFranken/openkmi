@@ -23,7 +23,7 @@ This is not an official package from the RMI.
 
 ### Synoptic observations
 
-The SYNOP data of RMI contain the observations of the synoptic network (22 stations) for the following parameters:
+The SYNOP data of RMI contain the observations of the synoptic network (29 stations) for the following parameters:
 1. Precipitation: PRECIP_QUANTITY + PRECIP_RANGE
 2. Temperature: TEMP + TEMP_MIN + TEMP_MAX + TEMP_GRASS_MIN
 3. Wind: WIND_SPEED + WIND_SPEED_UNIT + WIND_DIRECTION + WIND_PEAK_SPEED
