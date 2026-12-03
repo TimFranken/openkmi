@@ -70,9 +70,29 @@ for more information.
 pip install openkmi
 ```
 
+## Development
+
+Clone the repository and install the package in editable mode, together with the test dependencies:
+
+```
+pip install -e .[test]
+```
+
+Run the tests with:
+
+```
+pytest
+```
+
+Note that the tests query the live KMI open data services, so they need an internet connection.
+
 ## Examples
 
-See the notebooks under examples to get you started.
+See the notebooks under examples to get you started. You can install the required dependencies with:
+
+```
+pip install openkmi[examples]
+```
 
 ### Quick start:
 
