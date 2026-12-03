@@ -14,7 +14,7 @@ class TestAws(TestCase):
 
     def test_get_stations(self):
 
-        self.assertEqual(self.kmi.get_stations().shape[0], 2)
+        self.assertEqual(self.kmi.get_stations().shape[0], 14)
 
     def test_get_params(self):
 
