@@ -31,7 +31,7 @@ class Synop:
             df_stations['code'] = df_stations['code'].apply(str)
         else:
             df_stations['code'] = df_stations['FID'].apply(lambda x: x.split('.')[1])
-        df_stations.drop(columns=['FID'], inplace=True)
+        df_stations = df_stations.drop(columns=['FID'])
         self.stations = df_stations
 
         return df_stations
@@ -110,10 +110,9 @@ class Synop:
         # Convert to a clean dataframe
         df = pd.read_csv(response)
         list_columns_to_drop = [x for x in ['FID', 'the_geom', 'code'] if x in df.columns]
-        df.drop(columns=list_columns_to_drop, inplace=True)
+        df = df.drop(columns=list_columns_to_drop)
         df['timestamp'] = pd.to_datetime(df['timestamp'], utc=True)
-        df.set_index('timestamp', inplace=True)
-        df.sort_index(inplace=True)
+        df = df.set_index('timestamp').sort_index()
 
         return df
 
