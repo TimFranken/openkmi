@@ -10,6 +10,7 @@ class Synop:
 
         self.wfs = WebFeatureService(url='https://opendata.meteo.be/service/synop/wfs', version='1.1.0')
         self.station_wfs = self.wfs
+        self.station_layer = 'synop:synop_station'
         self.stations = None
         self.data_layer = 'synop:synop_data'
 
@@ -25,7 +26,7 @@ class Synop:
         Get the list of stations that are available for requesting
         :return: pandas dataframe with the list of all stations
         """
-        response = self.station_wfs.getfeature(typename='synop:synop_station', outputFormat='csv')
+        response = self.station_wfs.getfeature(typename=self.station_layer, outputFormat='csv')
         df_stations = pd.read_csv(response)
         if 'code' in df_stations.columns:
             df_stations['code'] = df_stations['code'].apply(str)
@@ -123,8 +124,8 @@ class AWS(Synop):
     def __init__(self, freq='H'):
 
         self.wfs = WebFeatureService(url='https://opendata.meteo.be/service/aws/ows', version='1.1.0')
-        # AWS has no layer to fetch the available stations. So we grab them from the synop layer
-        self.station_wfs = WebFeatureService(url='https://opendata.meteo.be/service/synop/wfs', version='1.1.0')
+        self.station_wfs = self.wfs
+        self.station_layer = 'aws:aws_station'
         self.stations = None
         if freq == 'H':
             self.data_layer = 'aws:aws_1hour'
@@ -134,17 +135,3 @@ class AWS(Synop):
             self.data_layer = 'aws:aws_10min'
         else:
             raise Exception('Freq string should be any of H (hourly), D (daily) or 10T (10 minute)')
-
-    def get_stations(self):
-        """
-        Get the list of stations that are publicly available for requesting
-        :return: pandas dataframe with the list of all stations
-        """
-
-        super().get_stations()
-        # Only the data for station 'Zeebrugge' and 'Humain' are publicly available.
-        # self.stations = self.stations[self.stations['name'].isin(['ZEEBRUGGE', 'HUMAIN'])]
-        # Only the data from 2017-11-18 are publicly available.
-        # self.stations['date_begin'] = '2017-11-18T00:00:00'
-
-        return self.stations
