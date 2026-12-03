@@ -1,7 +1,9 @@
 .idea
 
-*/__pycache__
-*/.ipynb_checkpoints
-__pycache__/*
-src/openkmi.egg-info
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+build/
 dist/
+*.egg-info/

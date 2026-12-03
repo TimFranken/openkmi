@@ -23,7 +23,7 @@ This is not an official package from the RMI.
 
 ### Synoptic observations
 
-The SYNOP data of RMI contain the observations of the synoptic network (22 stations) for the following parameters:
+The SYNOP data of RMI contain the observations of the synoptic network (29 stations) for the following parameters:
 1. Precipitation: PRECIP_QUANTITY + PRECIP_RANGE
 2. Temperature: TEMP + TEMP_MIN + TEMP_MAX + TEMP_GRASS_MIN
 3. Wind: WIND_SPEED + WIND_SPEED_UNIT + WIND_DIRECTION + WIND_PEAK_SPEED
@@ -61,7 +61,7 @@ This data is generated automatically from ALARO every six hours.
 **They aren't corrected or interpreted by the forecasters of the RMI.**
 A correct interpretation of this data requires some expertise.
 
-We refer to the [metadata](https://opendata.meteo.be/geonetwork/srv/eng/catalog.search;jsessionid=1A4FC7644B7C0B8D17287BA7A9A21278#/metadata/RMI_DATASET_ALARO)
+We refer to the [metadata](https://opendata.meteo.be/geonetwork/srv/eng/catalog.search#/metadata/RMI_DATASET_ALARO)
 for more information.
 
 ## Installation
@@ -70,9 +70,29 @@ for more information.
 pip install openkmi
 ```
 
+## Development
+
+Clone the repository and install the package in editable mode, together with the test dependencies:
+
+```
+pip install -e .[test]
+```
+
+Run the tests with:
+
+```
+pytest
+```
+
+Note that the tests query the live KMI open data services, so they need an internet connection.
+
 ## Examples
 
-See the notebooks under examples to get you started.
+See the notebooks under examples to get you started. You can install the required dependencies with:
+
+```
+pip install openkmi[examples]
+```
 
 ### Quick start:
 

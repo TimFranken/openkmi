@@ -1,4 +1,4 @@
-from src.openkmi.grid_data import Alaro
+from openkmi.grid_data import Alaro
 from unittest import TestCase
 import owslib
 
