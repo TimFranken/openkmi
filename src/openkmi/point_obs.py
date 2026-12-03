@@ -110,7 +110,8 @@ class Synop:
 
         # Convert to a clean dataframe
         df = pd.read_csv(response)
-        df.drop(columns=['FID', 'the_geom', 'code'], inplace=True)
+        list_columns_to_drop = [x for x in ['FID', 'the_geom', 'code'] if x in df.columns]
+        df.drop(columns=list_columns_to_drop, inplace=True)
         df['timestamp'] = pd.to_datetime(df['timestamp'], utc=True)
         df.set_index('timestamp', inplace=True)
         df.sort_index(inplace=True)

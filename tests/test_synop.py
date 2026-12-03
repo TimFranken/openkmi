@@ -1,4 +1,4 @@
-from src.openkmi.point_obs import Synop
+from openkmi.point_obs import Synop
 from unittest import TestCase
 import owslib
 
@@ -14,7 +14,7 @@ class TestSynop(TestCase):
 
     def test_get_stations(self):
 
-        self.assertEqual(self.kmi.get_stations().shape[0], 22)
+        self.assertEqual(self.kmi.get_stations().shape[0], 30)
 
     def test_get_params(self):
 

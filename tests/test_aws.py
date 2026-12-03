@@ -1,4 +1,4 @@
-from src.openkmi.point_obs import AWS
+from openkmi.point_obs import AWS
 from unittest import TestCase
 import owslib
 
@@ -18,32 +18,32 @@ class TestAws(TestCase):
 
     def test_get_params(self):
 
-        self.assertEqual(len(self.kmi.get_parameters()), 8)
+        self.assertEqual(len(self.kmi.get_parameters()), 19)
 
     def test_get_hourly_data(self):
 
         df_r = self.kmi.get_data('6472', start_date='2022-02-01T00:00:00', end_date='2022-02-05T00:00:00',
-                                 parameter_list=['wind_speed'])
+                                 parameter_list=['wind_speed_10m'])
 
-        self.assertAlmostEqual(df_r.mean()['wind_speed'], 5.06875, places=3)
+        self.assertAlmostEqual(df_r.mean()['wind_speed_10m'], 5.0657, places=3)
         self.assertEqual(df_r.shape[0], 24*4)
 
     def test_get_daily_data(self):
 
         kmi_d = AWS(freq='D')
         df_r = kmi_d.get_data('6472', start_date='2022-02-01T00:00:00', end_date='2022-02-05T00:00:00',
-                              parameter_list=['wind_speed'])
+                              parameter_list=['wind_speed_10m'])
 
-        self.assertAlmostEqual(df_r.mean()['wind_speed'], 5.095, places=3)
+        self.assertAlmostEqual(df_r.mean()['wind_speed_10m'], 5.0675, places=3)
         self.assertEqual(df_r.shape[0], 4)
 
     def test_get_10T_data(self):
 
         kmi_10t = AWS(freq='10T')
         df_r = kmi_10t.get_data('6472', start_date='2022-02-01T00:00:00', end_date='2022-02-05T00:00:00',
-                                parameter_list=['wind_speed'])
+                                parameter_list=['wind_speed_10m'])
 
-        self.assertAlmostEqual(df_r.mean()['wind_speed'], 5.068, places=3)
+        self.assertAlmostEqual(df_r.mean()['wind_speed_10m'], 5.068, places=3)
         self.assertEqual(df_r.shape[0], 4*24*6)
 
     def test_wrong_freq(self):
