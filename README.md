@@ -93,6 +93,7 @@ See the notebooks under examples to get you started. You can install the require
 ```
 pip install openkmi[examples]
 ```
+Some example notebooks still install additional dependencies such as pyETo.
 
 ### Quick start:
 
