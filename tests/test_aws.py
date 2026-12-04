@@ -14,7 +14,11 @@ class TestAws(TestCase):
 
     def test_get_stations(self):
 
-        self.assertEqual(self.kmi.get_stations().shape[0], 14)
+        stations = self.kmi.get_stations()
+        self.assertEqual(stations.shape[0], 14)
+        # Belgium: catch swapped axes
+        self.assertTrue(stations['lat'].between(49, 52).all())
+        self.assertTrue(stations['lon'].between(2, 7).all())
 
     def test_get_params(self):
 
