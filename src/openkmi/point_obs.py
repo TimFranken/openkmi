@@ -23,16 +23,24 @@ class Synop:
 
     def get_stations(self):
         """
-        Get the list of stations that are available for requesting
+        Get the list of stations that are available for requesting. 
+        Assumes EPSG:4326 as CRS for the coordinates of the stations. 
         :return: pandas dataframe with the list of all stations
         """
-        response = self.station_wfs.getfeature(typename=self.station_layer, outputFormat='csv')
+        # Request the layer's declared CRS (avoids owslib warning) and parse the_geom with its axis order
+        crs_list = self.station_wfs.contents[self.station_layer].crsOptions
+        assert len(crs_list) == 1, f"Expected only one CRS for the station layer, but got {len(crs_list)}"
+        crs = crs_list[0]
+        assert crs.code == 4326, f"Expected EPSG:4326 for the station layer, but got EPSG:{crs.code}"
+        response = self.station_wfs.getfeature(typename=self.station_layer, outputFormat='csv', srsname=crs.id)
         df_stations = pd.read_csv(response)
         if 'code' in df_stations.columns:
             df_stations['code'] = df_stations['code'].apply(str)
         else:
             df_stations['code'] = df_stations['FID'].apply(lambda x: x.split('.')[1])
         df_stations = df_stations.drop(columns=['FID'])
+        axes = ['lat', 'lon'] if crs.axisorder == 'yx' else ['lon', 'lat']
+        df_stations[axes] = df_stations['the_geom'].str.extract(r'POINT \(([-\d.]+) ([-\d.]+)\)').astype(float).values
         self.stations = df_stations
 
         return df_stations
