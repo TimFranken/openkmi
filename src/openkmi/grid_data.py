@@ -25,7 +25,9 @@ class Alaro:
         """
         layer = self.wms.contents[parameter_name]
         tp = layer.timepositions[0].split('/')
-        date_index = pd.date_range(start=tp[0], end=tp[1], freq=tp[-1][-2:])
+        date_index = pd.date_range(
+            start=tp[0], end=tp[1], freq=tp[-1][2:].lower()
+        )  #'PT1H' -> '1h'
 
         return date_index
 
